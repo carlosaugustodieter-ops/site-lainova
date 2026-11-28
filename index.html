@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A LAINOVA conecta tecnologia, pessoas e processos para acelerar eficiência, segurança e sustentabilidade na construção civil.">
+  <title>LAINOVA — Inovação na Construção Civil | UFS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f3f3f1;
+      --muted: #b2b3b6;
+      --paper: #101114;
+      --white: #191a1e;
+      --green: #f3f3f1;
+      --green-dark: #090a0c;
+      --lime: #fff;
+      --line: rgba(255, 255, 255, .15);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -.055em; }
+    h2 { margin-bottom: 18px; font-size: clamp(36px, 5vw, 58px); line-height: 1.08; }
+    .muted { color: var(--muted); }
+
+    .header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(23, 35, 31, .08);
+      background: rgba(16, 17, 20, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--paper);
+      background: var(--ink);
+      border-radius: 50%;
+    }
+    .brand-mark svg { width: 21px; }
+    .brand small { display: block; margin-top: -3px; color: var(--muted); font: 500 10px var(--sans); letter-spacing: .01em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links > a:not(.button) { color: #c4c5c7; font-size: 13px; font-weight: 600; transition: color .2s; }
+    .nav-links > a:not(.button):hover { color: var(--green); }
+    .menu-toggle { display: none; border: 0; color: var(--ink); background: transparent; cursor: pointer; }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--green);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #d9d9d6; }
+    .button svg { width: 16px; height: 16px; }
+    .button-light { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button-light:hover { background: var(--white); color: var(--ink); }
+
+    .hero { position: relative; overflow: hidden; padding: 76px 0 86px; }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: -120px;
+      width: 54vw;
+      height: 100%;
+      background-image: radial-gradient(rgba(22, 76, 59, .15) .8px, transparent .8px);
+      background-size: 13px 13px;
+      content: "";
+      mask-image: linear-gradient(90deg, transparent, #000 45%, transparent);
+      opacity: .46;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 6%; }
+    .hero-copy { position: relative; z-index: 1; padding: 10px 0; }
+    .hero h1 { max-width: 650px; margin-bottom: 22px; font-size: clamp(54px, 7.5vw, 94px); line-height: .99; }
+    .hero h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { max-width: 490px; margin-bottom: 28px; color: var(--muted); font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 42px; color: var(--muted); font-size: 12px; }
+    .hero-note span { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--green); }
+    .hero-note svg { width: 14px; }
+    .hero-visual { position: relative; min-height: 510px; }
+    .hero-photo { position: absolute; inset: 0 25px 35px 0; overflow: hidden; background: #d4d7ce; }
+    .hero-photo img { height: 100%; object-position: 54% center; filter: grayscale(1) brightness(.77); }
+    .hero-photo::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(12, 31, 24, .48)); content: ""; }
+    .photo-label { position: absolute; z-index: 1; right: 0; bottom: 60px; left: 28px; color: white; }
+    .photo-label span { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .photo-label strong { display: block; max-width: 330px; font: 600 25px/1.2 var(--display); letter-spacing: -.04em; }
+    .hero-stamp {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      width: 132px;
+      height: 132px;
+      place-content: center;
+      border: 8px solid var(--paper);
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      transform: rotate(8deg);
+    }
+    .hero-stamp strong { font: 800 24px/.95 var(--display); }
+    .hero-stamp span { margin-top: 7px; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+    .proof { padding: 0 0 72px; }
+    .proof-inner { display: grid; grid-template-columns: 1.15fr repeat(3, 1fr); align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof-intro, .proof-item { min-height: 108px; display: flex; align-items: center; }
+    .proof-intro { padding-right: 20px; color: var(--muted); font-size: 13px; }
+    .proof-item { gap: 12px; padding: 14px 18px; border-left: 1px solid var(--line); font-size: 12px; font-weight: 600; line-height: 1.4; }
+    .proof-icon { flex: 0 0 34px; color: var(--green); }
+    .proof-icon svg { width: 28px; height: 28px; }
+
+    .section { padding: 96px 0; }
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 12%; }
+    .about-heading { position: sticky; top: 116px; }
+    .about-heading h2 { max-width: 480px; }
+    .about-heading h2 span { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .about-heading p:last-child { max-width: 370px; color: var(--muted); }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+    .value-card { padding: 22px 0 25px; border-top: 1px solid var(--line); }
+    .value-card:nth-child(n+3) { border-bottom: 0; }
+    .value-number { display: block; margin-bottom: 18px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .value-card h3 { margin-bottom: 8px; font-size: 19px; letter-spacing: -.035em; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .impact { padding: 0 0 96px; }
+    .impact-panel { display: grid; grid-template-columns: .9fr 1.1fr; border: 1px solid var(--line); background: var(--white); }
+    .impact-copy { align-self: center; padding: clamp(30px, 5vw, 58px); }
+    .impact-copy h2 { font-size: clamp(34px, 4vw, 48px); }
+    .impact-copy > p:last-child { max-width: 430px; margin: 0; color: var(--muted); font-size: 14px; }
+    .impact-partners { display: grid; grid-template-columns: 1fr 1fr; align-content: center; }
+    .impact-partner { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 24px; border-left: 1px solid var(--line); }
+    .impact-partner:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .impact-partner span { margin-bottom: 10px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .impact-partner strong { font: 700 20px/1.2 var(--display); letter-spacing: -.045em; }
+
+    .campus { padding: 0 0 100px; }
+    .campus-panel { display: grid; min-height: 470px; grid-template-columns: 1fr 1fr; background: var(--white); color: var(--ink); }
+    .campus-copy { align-self: center; padding: clamp(32px, 6vw, 76px); }
+    .campus-copy .eyebrow { color: var(--ink); }
+    .campus-copy h2 { max-width: 460px; margin-bottom: 18px; font-size: clamp(38px, 5vw, 58px); }
+    .campus-copy p:not(.eyebrow) { max-width: 440px; margin-bottom: 24px; color: var(--muted); font-size: 15px; }
+    .campus-copy .button { background: var(--ink); color: var(--paper); }
+    .campus-copy .button:hover { background: #d9d9d6; }
+    .campus-image { position: relative; min-height: 400px; overflow: hidden; }
+    .campus-image img { position: absolute; height: 100%; inset: 0; }
+    .campus-image::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,57,46,.2), transparent 50%); content: ""; }
+    .image-caption { position: absolute; z-index: 1; right: 22px; bottom: 20px; padding: 9px 12px; background: rgba(16, 17, 20, .86); color: white; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+
+    .projects { padding: 88px 0 100px; background: #191a1e; }
+    .projects-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 35px; }
+    .projects-top h2 { max-width: 590px; margin-bottom: 0; }
+    .projects-top > p { max-width: 310px; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .project-list { border-top: 1px solid rgba(255, 255, 255, .2); }
+    .project {
+      display: grid;
+      grid-template-columns: 70px 1fr minmax(210px, .7fr) 40px;
+      align-items: center;
+      gap: 20px;
+      min-height: 108px;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      transition: padding .25s, background .25s;
+    }
+    .project:hover { padding-inline: 14px; background: rgba(255,255,255,.04); }
+    .project-index { color: var(--green); font: 600 13px var(--display); }
+    .project h3 { margin: 0; font-size: clamp(20px, 2.4vw, 28px); }
+    .project p { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; }
+    .project-arrow { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--green); }
+    .project-arrow svg { width: 15px; }
+
+    .team { padding: 96px 0; }
+    .team-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12%; margin-bottom: 36px; }
+    .team-heading h2 { margin: 0; }
+    .team-heading > p { max-width: 420px; margin: 0 0 5px; color: var(--muted); font-size: 14px; }
+    .team-roles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .team-role { min-height: 118px; padding: 22px 18px 22px 0; border-bottom: 1px solid var(--line); }
+    .team-role:not(:nth-child(3n+1)) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .team-role span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .team-role strong { font: 600 18px var(--display); }
+
+    .join { padding: 100px 0; }
+    .join-card { position: relative; overflow: hidden; padding: clamp(34px, 7vw, 82px); background: #f3f3f1; color: #101114; }
+    .join-card::after { position: absolute; top: -90px; right: -30px; width: 320px; height: 320px; border: 1px solid rgba(16,17,20,.18); border-radius: 50%; box-shadow: 0 0 0 32px rgba(16,17,20,.04), 0 0 0 64px rgba(16,17,20,.04), 0 0 0 96px rgba(16,17,20,.04); content: ""; }
+    .join-card > * { position: relative; z-index: 1; }
+    .join-card .eyebrow { color: #303135; }
+    .join-card h2 { max-width: 690px; margin-bottom: 16px; font-size: clamp(42px, 6vw, 72px); }
+    .join-card > p:not(.eyebrow) { max-width: 530px; margin-bottom: 25px; color: #55565a; font-size: 16px; }
+    .join-card .button { background: #101114; color: #f3f3f1; }
+    .join-card .button:hover { background: #303135; }
+
+    .footer { padding: 34px 0; background: #090a0c; color: white; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer .brand-mark { background: rgba(255,255,255,.12); }
+    .footer .brand small { color: rgba(255,255,255,.6); }
+    .footer-note { margin: 0; color: rgba(255,255,255,.66); font-size: 11px; text-align: right; }
+    .footer-note a { color: var(--lime); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 40px, 620px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; width: 42px; height: 42px; place-items: center; }
+      .menu-toggle svg { width: 22px; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links > a:not(.button) { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .nav-links .button { margin-top: 14px; }
+      .hero { padding: 52px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero h1 { max-width: 640px; font-size: clamp(56px, 12vw, 82px); }
+      .hero-visual { min-height: 430px; }
+      .proof { padding-bottom: 46px; }
+      .proof-inner { grid-template-columns: 1fr 1fr; }
+      .proof-intro { min-height: 78px; grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+      .proof-item { min-height: 84px; padding-left: 0; }
+      .proof-item:nth-child(odd) { border-left: 0; }
+      .section { padding: 68px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-heading { position: static; }
+      .impact { padding-bottom: 68px; }
+      .impact-panel { grid-template-columns: 1fr; }
+      .impact-copy { padding: 34px 28px; }
+      .impact-partner { min-height: 125px; border-top: 1px solid var(--line); }
+      .campus { padding-bottom: 68px; }
+      .campus-panel { grid-template-columns: 1fr; }
+      .campus-copy { padding: 42px 32px; }
+      .campus-image { min-height: 340px; }
+      .projects { padding: 68px 0; }
+      .projects-top { align-items: start; flex-direction: column; }
+      .project { grid-template-columns: 36px 1fr 34px; gap: 12px; padding: 17px 0; }
+      .project p { grid-column: 2; grid-row: 2; }
+      .project-arrow { grid-column: 3; grid-row: 1; }
+      .team { padding: 68px 0; }
+      .team-heading { grid-template-columns: 1fr; gap: 18px; }
+      .team-roles { grid-template-columns: 1fr 1fr; }
+      .team-role:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+      .team-role:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+      .join { padding: 68px 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero h1 { font-size: 54px; }
+      .hero-copy > p:not(.eyebrow) { font-size: 15px; }
+      .hero-visual { min-height: 350px; }
+      .hero-photo { inset: 0 15px 25px 0; }
+      .hero-stamp { width: 108px; height: 108px; border-width: 6px; }
+      .hero-stamp strong { font-size: 20px; }
+      .photo-label { bottom: 45px; left: 18px; }
+      .photo-label strong { font-size: 21px; }
+      .values { grid-template-columns: 1fr; }
+      .value-card:nth-child(n+3) { border-bottom: 1px solid var(--line); }
+      .value-card:last-child { border-bottom: 0; }
+      .proof-item { gap: 8px; font-size: 11px; }
+      .proof-icon { flex-basis: 27px; }
+      .proof-icon svg { width: 23px; }
+      .impact-partners { grid-template-columns: 1fr; }
+      .impact-partner { min-height: 105px; padding: 20px 24px; border-right: 0; border-left: 0; }
+      .impact-partner:nth-child(n+2) { border-top: 1px solid var(--line); }
+      .team-roles { grid-template-columns: 1fr; }
+      .team-role, .team-role:nth-child(even) { min-height: auto; padding: 18px 0; border-right: 0; border-left: 0; }
+      .team-role:first-child { border-top: 0; }
+      .campus-copy { padding: 34px 22px; }
+      .campus-image { min-height: 280px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="LAINOVA — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01M12 17v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>LAINOVA<small>Engenharia Civil · UFS</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#campus">CampusBIM</a>
+        <a href="#parcerias">Parcerias</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#equipe">Equipe</a>
+        <a class="button" href="#contato">
+          Contato <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Universidade Federal de Sergipe</p>
+          <h1>Inovação que transforma <em>o canteiro de obras.</em></h1>
+          <p>Conectamos tecnologia, pessoas e processos para acelerar eficiência, segurança e sustentabilidade na construção civil.</p>
+          <div class="hero-actions">
+            <a class="button" href="#sobre">Conheça a Liga <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button-light" href="#equipe">Trabalhe com a gente</a>
+          </div>
+          <div class="hero-note">
+            <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Pesquisa, ensino e extensão · Universidade Federal de Sergipe
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Equipe trabalhando em uma obra, com estrutura e equipamentos de construção" fetchpriority="high">
+            <div class="photo-label"><span>Engenharia que avança</span><strong>Novos métodos. Novas possibilidades.</strong></div>
+          </div>
+          <div class="hero-stamp" aria-label="Pesquisa, ensino e extensão">
+            <strong>3 em<br>1</strong><span>pesquisa · ensino<br>· extensão</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Áreas de atuação">
+      <div class="wrap proof-inner">
+        <div class="proof-intro">Do conhecimento acadêmico às necessidades concretas do setor.</div>
+        <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12v8.5" stroke="currentColor" stroke-width="1.5"/></svg></span>Eficiência nos processos</div>
+        <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M9 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Segurança no canteiro</div>
+        <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20h-11ZM15 15a4.5 4.5 0 0 1 5.5 4.5V20H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Sustentabilidade na construção</div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-heading reveal">
+          <p class="eyebrow">Mais do que uma liga</p>
+          <h2>Conhecimento que vira <span>inovação.</span></h2>
+          <p>A Liga Acadêmica de Inovação na Construção da UFS conecta o rigor acadêmico às demandas do mercado. Aplicamos BIM, sustentabilidade e novos materiais para otimizar processos e ampliar a eficiência no setor.</p>
+        </div>
+        <div class="values">
+          <article class="value-card reveal"><span class="value-number">01 / PESQUISA</span><h3>Investigar o novo</h3><p>Exploramos BIM, novos materiais e tecnologias para responder a desafios reais da construção civil.</p></article>
+          <article class="value-card reveal"><span class="value-number">02 / ENSINO</span><h3>Aprender fazendo</h3><p>Formamos profissionais preparados para aplicar inovação, método e pensamento crítico.</p></article>
+          <article class="value-card reveal"><span class="value-number">03 / EXTENSÃO</span><h3>Conectar mercado e universidade</h3><p>Aproximamos instituições, profissionais e comunidade para transformar conhecimento em prática.</p></article>
+          <article class="value-card reveal"><span class="value-number">04 / TECNOLOGIA</span><h3>Construir com BIM</h3><p>Integramos pessoas, processos e informações para apoiar decisões melhores em cada etapa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact" id="parcerias">
+      <div class="wrap impact-panel reveal">
+        <div class="impact-copy">
+          <p class="eyebrow">Experiência e impacto</p>
+          <h2>Inovação com credibilidade institucional.</h2>
+          <p>A Liga já desenvolveu projetos e prestou consultoria técnica para instituições de grande relevância, aproximando a metodologia BIM dos desafios reais da engenharia.</p>
+        </div>
+        <div class="impact-partners" aria-label="Instituições atendidas">
+          <div class="impact-partner"><span>Instituição parceira</span><strong>Tribunal de Justiça de Sergipe</strong></div>
+          <div class="impact-partner"><span>Instituição parceira</span><strong>Polícia Federal</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="campus" id="campus">
+      <div class="wrap campus-panel reveal">
+        <div class="campus-copy">
+          <p class="eyebrow">Nosso projeto em destaque</p>
+          <h2>O campus, em uma nova dimensão.</h2>
+          <p>Com o CampusBIM, trabalhamos na virtualização das edificações do Campus São Cristóvão — do levantamento à gestão da informação.</p>
+          <a class="button" href="#atuacao">Explore o que estamos fazendo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="campus-image">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Edifício moderno e espaço de trabalho com arquitetura contemporânea" loading="lazy">
+          <span class="image-caption">Engenharia · BIM · Informação</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="atuacao">
+      <div class="wrap">
+        <div class="projects-top reveal">
+          <div><p class="eyebrow">Como contribuímos</p><h2>Da metodologia à obra, com propósito.</h2></div>
+          <p>Capacitação, consultoria e soluções para ajudar organizações a avançar na construção digital, na gestão e no planejamento.</p>
+        </div>
+        <div class="project-list">
+          <article class="project reveal"><span class="project-index">01</span><h3>Capacitação e assessoria BIM</h3><p>Apoio à adoção do BIM com foco em eficiência e padronização dos fluxos de engenharia.</p><span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="project reveal"><span class="project-index">02</span><h3>Gestão pública</h3><p>Diagnóstico, novos fluxos e capacitação para estruturar o BIM em obras públicas.</p><span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="project reveal"><span class="project-index">03</span><h3>Padronização técnica</h3><p>Manuais e protocolos de modelagem BIM alinhados às boas práticas da construção digital.</p><span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+          <article class="project reveal"><span class="project-index">04</span><h3>Infraestrutura inteligente</h3><p>Integração de dados geoespaciais e modelagem BIM para apoiar o planejamento de infraestrutura.</p><span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="equipe">
+      <div class="wrap">
+        <div class="team-heading reveal">
+          <div><p class="eyebrow">Gente que faz acontecer</p><h2>Talentos diferentes. Um mesmo propósito.</h2></div>
+          <p>Estudantes voluntários e professor orientador colaboram em diferentes frentes para transformar conhecimento em inovação aplicada.</p>
+        </div>
+        <div class="team-roles">
+          <div class="team-role reveal"><span>01</span><strong>Gestão e presidência</strong></div>
+          <div class="team-role reveal"><span>02</span><strong>Desenvolvimento técnico</strong></div>
+          <div class="team-role reveal"><span>03</span><strong>Formação acadêmica</strong></div>
+          <div class="team-role reveal"><span>04</span><strong>Comunicação e marketing</strong></div>
+          <div class="team-role reveal"><span>05</span><strong>Finanças e pessoas</strong></div>
+          <div class="team-role reveal"><span>06</span><strong>Orientação acadêmica</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="contato">
+      <div class="wrap">
+        <div class="join-card reveal">
+          <p class="eyebrow">Vamos construir juntos</p>
+          <h2>Tem um desafio? Vamos conversar.</h2>
+          <p>Se você estuda construção civil e quer fazer parte da liga, ou representa uma instituição em busca de inovação, estamos prontos para ouvir.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://www.instagram.com/lainova.ufs/" target="_blank" rel="noopener noreferrer">Quero fazer parte <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button-light" href="mailto:lainovaufs@gmail.com">Propor uma parceria</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio" aria-label="LAINOVA — voltar ao início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01M12 17v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>LAINOVA<small>Liga Acadêmica · UFS</small></span>
+      </a>
+      <p class="footer-note">Universidade Federal de Sergipe · Engenharia Civil<br><a href="https://www.instagram.com/lainova.ufs/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.linkedin.com/company/lainova/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="mailto:lainovaufs@gmail.com">E-mail</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menu");
+        navLinks.classList.remove("is-open");
+      }
+    });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
